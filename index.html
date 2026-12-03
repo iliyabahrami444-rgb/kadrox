@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100d">
+  <meta name="description" content="ثبت سفارش کانفیگ با پرداخت کارت به کارت">
+  <title>NEON CONFIG | سفارش کانفیگ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#"><span class="brand-symbol"><i></i><i></i><i></i></span><span>NEON<span>CONFIG</span><small>پنل سفارش آنلاین</small></span></a>
+    <div class="top-actions"><span class="live"><i></i> سامانه سفارش</span><button class="admin-trigger" id="adminOpen">ورود مدیریت <b>↗</b></button></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span></span> FAST · SIMPLE · RELIABLE</div>
+        <h1>اتصال پایدار،<br><em>با سفارش آسان.</em></h1>
+        <p>حجم دلخواهت رو انتخاب کن، مبلغ رو کارت‌به‌کارت کن و اطلاعات سفارش رو ثبت کن. پس از بررسی پرداخت، کانفیگ به‌صورت دستی ارسال می‌شه.</p>
+        <div class="hero-metrics"><div><b>۵,۶۰۰</b><small>تومان برای هر گیگ</small></div><i></i><div><b>۲۴/۷</b><small>ثبت سفارش آنلاین</small></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="grid-art"></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="core"><span>NC</span><small>SECURE CONNECTION</small></div><label class="float f1">LIVE ORDER <i></i></label><label class="float f2"><i></i> MANUAL DELIVERY</label></div>
+    </section>
+
+    <section class="layout">
+      <section class="panel order-panel">
+        <div class="panel-title"><div><small>مرحله ۰۱ / ثبت سفارش</small><h2>سفارشت رو بساز</h2></div><span class="title-icon">↗</span></div>
+        <div class="setup-alert" id="setupAlert" hidden>اتصال دیتابیس هنوز تنظیم نشده است. ابتدا مقادیر Supabase را در فایل <b>app.js</b> وارد کن.</div>
+        <form id="orderForm">
+          <label class="label-row" for="volume">حجم موردنیاز <small>بین ۱ تا ۱۰,۰۰۰ گیگابایت</small></label>
+          <div class="volume-box"><button type="button" id="minus" aria-label="کم کردن">−</button><input id="volume" type="number" min="1" max="10000" value="10"><span>گیگابایت</span><button type="button" id="plus" aria-label="زیاد کردن">+</button></div>
+          <div class="quick"><button type="button" data-gb="5">۵ گیگ</button><button type="button" data-gb="10" class="active">۱۰ گیگ</button><button type="button" data-gb="20">۲۰ گیگ</button><button type="button" data-gb="50">۵۰ گیگ</button></div>
+          <div class="total-box"><span>مبلغ قابل پرداخت</span><strong id="total">۵۶,۰۰۰ <small>تومان</small></strong></div>
+
+          <div class="section-label"><span>مشخصات دریافت کانفیگ</span></div>
+          <div class="fields">
+            <label>نام و نام خانوادگی<input id="customerName" maxlength="80" autocomplete="name" placeholder="نام کامل" required></label>
+            <label>آیدی تلگرام<input id="telegram" maxlength="33" dir="ltr" placeholder="@username" required></label>
+          </div>
+          <label class="field-full">توضیحات <small>(اختیاری)</small><textarea id="note" rows="3" maxlength="500" placeholder="اگر توضیحی برای سفارش داری بنویس..."></textarea></label>
+
+          <div class="section-label"><span>پرداخت کارت‌به‌کارت</span></div>
+          <div class="bank-card">
+            <div class="bank-head"><span class="bank-icon">▤</span><div><b>انتقال وجه</b><small>پس از واریز، ثبت سفارش را تکمیل کن</small></div><span class="secure">CARD TO CARD</span></div>
+            <div class="card-no"><small>شماره کارت مقصد</small><strong dir="ltr">6219 8619 5018 6808</strong><button type="button" id="copyCard" title="کپی شماره کارت">▢</button></div>
+            <div class="owner"><small>به نام</small><b>ایلیا بهرامی</b></div>
+          </div>
+          <label class="check"><input type="checkbox" id="paid"><span></span> مبلغ دقیق سفارش را واریز کرده‌ام.</label>
+          <button class="primary" type="submit" id="submitOrder"><span>ثبت سفارش و دریافت کد پیگیری</span><b>←</b></button>
+          <p class="fineprint">سفارش پس از ثبت در سامانه ذخیره می‌شود و پرداخت توسط مدیر بررسی خواهد شد.</p>
+        </form>
+        <div class="success-box" id="successBox" hidden><div class="success-mark">✓</div><h3>سفارش ثبت شد!</h3><p>کد پیگیری خود را نگه دار. پس از بررسی و تأیید پرداخت، کانفیگ به‌صورت دستی ارسال می‌شود.</p><div class="tracking"><small>شماره سفارش</small><strong id="newOrderNumber" dir="ltr"></strong><button id="copyOrder" type="button">کپی</button></div><button id="newOrder" class="secondary">ثبت سفارش جدید</button></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel rates"><small class="kicker">تعرفه شفاف</small><h3>جزئیات سفارش</h3><div><span>قیمت هر گیگابایت</span><b>۵,۶۰۰ تومان</b></div><div><span>روش پرداخت</span><b>کارت‌به‌کارت</b></div><div><span>روش تحویل</span><b>دستی در تلگرام</b></div><div class="hint"><b>✳</b><p>بعد از ثبت سفارش، مدیر پرداخت را بررسی می‌کند و کانفیگ را به آیدی تلگرام ثبت‌شده می‌فرستد.</p></div></section>
+        <section class="help"><b>قبل از ثبت سفارش</b><p>آیدی تلگرام را بدون اشتباه وارد کن و مبلغ دقیق نمایش‌داده‌شده را واریز کن. کد سفارش را تا زمان دریافت کانفیگ نگه دار.</p></section>
+        <div class="status"><i></i> سامانه آماده ثبت سفارش <small>NC / ORDER</small></div>
+      </aside>
+    </section>
+    <footer><span>© ۲۰۲۶ NEON CONFIG</span><span>تجربه سفارش ساده و سریع <b>✳</b></span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <section class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <header class="admin-head"><div><small>SECURE ADMIN AREA</small><h2 id="adminTitle">پنل مدیریت</h2></div><button id="adminClose" aria-label="بستن">×</button></header>
+      <div id="adminLogin">
+        <p class="muted">با ایمیل و رمز عبور حساب مدیر وارد شو.</p>
+        <label class="admin-field">ایمیل مدیر<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+        <label class="admin-field">رمز عبور<input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر"></label>
+        <button id="loginBtn" class="primary"><span>ورود به پنل</span><b>←</b></button>
+        <small class="muted">حساب مدیر باید از قبل در Supabase ساخته و دسترسی ادمین آن فعال شده باشد.</small>
+      </div>
+      <div id="adminDashboard" hidden>
+        <div class="admin-stats"><div><small>تعداد سفارش‌ها</small><b id="orderCount">۰</b></div><div><small>مجموع حجم</small><b id="volumeCount">۰ GB</b></div></div>
+        <div class="toolbar"><b>مدیریت سفارش‌ها</b><button id="refreshOrders" class="outline">بروزرسانی ↻</button></div>
+        <div id="ordersList" class="orders-list"><p class="empty">در حال دریافت سفارش‌ها...</p></div>
+        <button id="logoutBtn" class="outline logout">خروج از حساب مدیر</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
