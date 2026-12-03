@@ -4,7 +4,7 @@
   // ۱) این دو مقدار را از Project Settings > API در Supabase بردار و جایگزین کن.
 const SUPABASE_URL = "https://pntyikfqkgxqdottdakr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_W62ECHwNW3ypEBZ6tIgk6Q_WnTLzl3g";
-  let PRICE_PER_GB = 5600;
+  const PRICE_PER_GB = 7800;
 
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") &&
